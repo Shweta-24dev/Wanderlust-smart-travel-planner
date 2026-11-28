@@ -1,0 +1,56 @@
+{
+  "default": {
+    "label": "General India estimate",
+    "roundTrip": { "budget": 5000, "mid": 9000, "premium": 18000 },
+    "perDay": {
+      "budget":  { "accommodation": 1200, "food": 600,  "local_transport": 400,  "activities": 400 },
+      "mid":     { "accommodation": 3000, "food": 1100, "local_transport": 800,  "activities": 800 },
+      "premium": { "accommodation": 7500, "food": 2200, "local_transport": 1800, "activities": 1800 }
+    }
+  },
+  "goa": {
+    "label": "Goa",
+    "roundTrip": { "budget": 6000, "mid": 10000, "premium": 18000 },
+    "perDay": {
+      "budget":  { "accommodation": 1400, "food": 700,  "local_transport": 500,  "activities": 500 },
+      "mid":     { "accommodation": 3500, "food": 1200, "local_transport": 900,  "activities": 1000 },
+      "premium": { "accommodation": 8500, "food": 2500, "local_transport": 1800, "activities": 2200 }
+    }
+  },
+  "ladakh": {
+    "label": "Ladakh",
+    "roundTrip": { "budget": 12000, "mid": 18000, "premium": 30000 },
+    "perDay": {
+      "budget":  { "accommodation": 1500, "food": 700,  "local_transport": 1800, "activities": 500 },
+      "mid":     { "accommodation": 3200, "food": 1200, "local_transport": 3200, "activities": 900 },
+      "premium": { "accommodation": 8000, "food": 2300, "local_transport": 5500, "activities": 2000 }
+    }
+  },
+  "manali": {
+    "label": "Manali",
+    "roundTrip": { "budget": 3500, "mid": 7000, "premium": 14000 },
+    "perDay": {
+      "budget":  { "accommodation": 1100, "food": 600,  "local_transport": 700,  "activities": 600 },
+      "mid":     { "accommodation": 2800, "food": 1000, "local_transport": 1500, "activities": 1200 },
+      "premium": { "accommodation": 7000, "food": 2000, "local_transport": 2800, "activities": 2400 }
+    }
+  },
+  "jaipur": {
+    "label": "Jaipur",
+    "roundTrip": { "budget": 3000, "mid": 6500, "premium": 13000 },
+    "perDay": {
+      "budget":  { "accommodation": 1000, "food": 500,  "local_transport": 500,  "activities": 400 },
+      "mid":     { "accommodation": 2800, "food": 1000, "local_transport": 900,  "activities": 900 },
+      "premium": { "accommodation": 8000, "food": 2200, "local_transport": 1800, "activities": 2000 }
+    }
+  },
+  "kerala": {
+    "label": "Kerala",
+    "roundTrip": { "budget": 6500, "mid": 11000, "premium": 20000 },
+    "perDay": {
+      "budget":  { "accommodation": 1200, "food": 600,  "local_transport": 600,  "activities": 500 },
+      "mid":     { "accommodation": 3200, "food": 1100, "local_transport": 1100, "activities": 1100 },
+      "premium": { "accommodation": 8000, "food": 2300, "local_transport": 2200, "activities": 2400 }
+    }
+  }
+}
