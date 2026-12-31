@@ -1,7 +1,11 @@
+
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+
 export class ApiError extends Error {
   status: number;
   code: string;
   fields?: Record<string, string>;
+
   constructor(status: number, code: string, message: string, fields?: Record<string, string>) {
     super(message);
     this.status = status;
@@ -11,14 +15,20 @@ export class ApiError extends Error {
 }
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
-  const res = await fetch(`/api/v1${path}`, {
+  const res = await fetch(`${API_BASE_URL}/api/v1${path}`, {
     method,
     credentials: 'include',
     headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });
+
   let data: any = null;
-  try { data = await res.json(); } catch { /* empty body */ }
+  try {
+    data = await res.json();
+  } catch {
+    // Empty response body
+  }
+
   if (!res.ok) {
     throw new ApiError(
       res.status,
@@ -27,6 +37,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
       data?.error?.fields
     );
   }
+
   return data as T;
 }
 
@@ -37,5 +48,8 @@ export const api = {
   del: <T,>(path: string) => request<T>('DELETE', path),
 };
 
-export const errMsg = (e: unknown) => (e instanceof ApiError ? e.message : 'Something went wrong. Please try again.');
-export const errFields = (e: unknown): Record<string, string> => (e instanceof ApiError && e.fields ? e.fields : {});
+export const errMsg = (e: unknown) =>
+  e instanceof ApiError ? e.message : 'Something went wrong. Please try again.';
+
+export const errFields = (e: unknown): Record<string, string> =>
+  e instanceof ApiError && e.fields ? e.fields : {};

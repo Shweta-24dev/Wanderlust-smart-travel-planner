@@ -7,7 +7,7 @@ export const COOKIE = 'wl_token';
 
 export const cookieOptions = {
   httpOnly: true,
-  sameSite: 'lax',
+  sameSite: env.isProd ? 'none' : 'lax',
   secure: env.isProd,
   maxAge: 7 * 24 * 60 * 60 * 1000,
 };
